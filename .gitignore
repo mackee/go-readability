@@ -4,3 +4,4 @@ external-tools
 cmd/benchmark/*.prof
 cmd/readability/readability
 cmd/benchmark/benchmark
+dist/

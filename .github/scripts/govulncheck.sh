@@ -53,8 +53,9 @@ if [[ -n ${DRY_RUN:-} ]]; then
 fi
 [[ -z ${GITHUB_STEP_SUMMARY:-} ]] || cat "$work/body.md" >>"$GITHUB_STEP_SUMMARY"
 
-issue=$(gh issue list --repo "$repo" --state open --author 'app/github-actions' --limit 100 \
-  --json number,title | jq -r --arg t "$title" 'map(select(.title == $t))[0].number // empty')
+# Filter by author here: "gh issue list --author" does not match app authors.
+issue=$(gh issue list --repo "$repo" --state open --limit 1000 --json number,title,author |
+  jq -r --arg t "$title" 'map(select(.title == $t and .author.login == "app/github-actions"))[0].number // empty')
 
 if [[ -z $source_rows && -z $release_rows ]]; then
   [[ -z $issue ]] || gh issue close "$issue" --repo "$repo" --comment 'The latest scan found no reachable vulnerabilities.'

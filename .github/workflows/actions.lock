@@ -4,13 +4,11 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/aqua-update.yml':
-        - 'actions/checkout@v7.0.1'
-        - 'aquaproj/aqua-installer@v4.2.1'
+        - 'mackee/workflows@v0.1.0'
     '.github/workflows/dependabot-automerge.yml':
-        - 'dependabot/fetch-metadata@v3.1.0'
+        - 'mackee/workflows@v0.1.0'
     '.github/workflows/govulncheck.yml':
-        - 'actions/checkout@v7.0.1'
-        - 'aquaproj/aqua-installer@v4.2.1'
+        - 'mackee/workflows@v0.1.0'
     '.github/workflows/release.yml':
         - 'actions/attest@v4.2.2'
         - 'actions/checkout@v7.0.1'
@@ -27,17 +25,32 @@ dependencies:
         commit: 'sha1-1e69f48acb82d1966a394da916b4c1698aa569d6'
         owner_id: 44036562
         repo_id: 760701061
+    'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1':
+        ref: 'v7.0.1'
+        commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
+        owner_id: 44036562
+        repo_id: 197814629
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
+    'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5':
+        ref: 'v7.1.0'
+        commit: 'sha1-d8cbb8045d7f43706b9177cceb36c1f91a6644d5'
+        owner_id: 44036562
+        repo_id: 192624594
+    'aquaproj/aqua-installer@966f80266c2191b1b85ff936343ebb7b6d5b9ac1':
+        ref: 'v4.2.1'
+        commit: 'sha1-966f80266c2191b1b85ff936343ebb7b6d5b9ac1'
+        owner_id: 95116411
+        repo_id: 400140776
     'aquaproj/aqua-installer@v4.2.1':
         ref: 'v4.2.1'
         commit: 'sha1-966f80266c2191b1b85ff936343ebb7b6d5b9ac1'
         owner_id: 95116411
         repo_id: 400140776
-    'dependabot/fetch-metadata@v3.1.0':
+    'dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98':
         ref: 'v3.1.0'
         commit: 'sha1-25dd0e34f4fe68f24cc83900b1fe3fe149efef98'
         owner_id: 27347476
@@ -47,3 +60,13 @@ dependencies:
         commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
         owner_id: 9919
         repo_id: 1217640442
+    'mackee/workflows@v0.1.0':
+        ref: 'v0.1.0'
+        commit: 'sha1-8bdeae49a4bdf3b9f79883c0008b9b08ddf57323'
+        owner_id: 1021371
+        repo_id: 1516330594
+        uses:
+            - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
+            - 'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5'
+            - 'aquaproj/aqua-installer@966f80266c2191b1b85ff936343ebb7b6d5b9ac1'
+            - 'dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98'

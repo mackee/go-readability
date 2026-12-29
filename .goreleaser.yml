@@ -60,3 +60,7 @@ changelog:
       - '^chore:'
       - Merge pull request
       - Merge branch
+
+release:
+  # Tags such as v1.2.3-rc.1 become pre-releases and never the latest release.
+  prerelease: auto

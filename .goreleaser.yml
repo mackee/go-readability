@@ -22,8 +22,10 @@ builds:
     ignore:
       - goos: windows
         goarch: arm64
+    # Keep the symbol table (no -s): without it govulncheck cannot tell which
+    # vulnerable functions are in the binary and reports unused packages.
     ldflags:
-      - -s -w -X main.Version={{.Version}}
+      - -w -X main.Version={{.Version}}
 
 archives:
   - formats: [tar.gz]

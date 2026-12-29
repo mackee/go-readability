@@ -64,3 +64,9 @@ changelog:
 release:
   # Tags such as v1.2.3-rc.1 become pre-releases and never the latest release.
   prerelease: auto
+
+git:
+  # Compare a final release with the previous final release, not with its
+  # release candidates.
+  ignore_tags:
+    - "*-rc*"

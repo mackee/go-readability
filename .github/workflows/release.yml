@@ -43,6 +43,8 @@ jobs:
       - run: goreleaser release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Otherwise GoReleaser may pick a release candidate tag on the same commit.
+          GORELEASER_CURRENT_TAG: ${{ github.ref_name }}
       # Covers the archives and their SBOMs. Verify with:
       #   gh attestation verify <file> --repo mackee/go-readability
       - uses: actions/attest@v4.2.2

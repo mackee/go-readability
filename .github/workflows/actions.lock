@@ -4,11 +4,11 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/aqua-update.yml':
-        - 'mackee/workflows@v0.1.0'
+        - 'mackee/workflows@v0.1.1'
     '.github/workflows/dependabot-automerge.yml':
-        - 'mackee/workflows@v0.1.0'
+        - 'mackee/workflows@v0.1.1'
     '.github/workflows/govulncheck.yml':
-        - 'mackee/workflows@v0.1.0'
+        - 'mackee/workflows@v0.1.1'
     '.github/workflows/release.yml':
         - 'actions/attest@v4.2.2'
         - 'actions/checkout@v7.0.1'
@@ -60,9 +60,9 @@ dependencies:
         commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
         owner_id: 9919
         repo_id: 1217640442
-    'mackee/workflows@v0.1.0':
-        ref: 'v0.1.0'
-        commit: 'sha1-8bdeae49a4bdf3b9f79883c0008b9b08ddf57323'
+    'mackee/workflows@v0.1.1':
+        ref: 'v0.1.1'
+        commit: 'sha1-c235ad5c5513237a123a5defb2ec4b8a6e8d2a8d'
         owner_id: 1021371
         repo_id: 1516330594
         uses:

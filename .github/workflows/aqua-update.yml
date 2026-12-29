@@ -18,4 +18,4 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: mackee/workflows/aqua-update@v0.1.0
+      - uses: mackee/workflows/aqua-update@v0.1.1
